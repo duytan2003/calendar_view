@@ -22,7 +22,6 @@ class DateRangePicker extends StatefulWidget {
     this.firstYear = 2000,
     this.lastYear = 2300,
     required this.onApply,
-    this.onCancel,
   });
 
   final DateRange? initialRange;
@@ -43,7 +42,6 @@ class DateRangePicker extends StatefulWidget {
   final int firstYear;
   final int lastYear;
   final ValueChanged<DateRange> onApply;
-  final VoidCallback? onCancel;
 
   @override
   State<DateRangePicker> createState() => _DateRangePickerState();
@@ -126,7 +124,9 @@ class _DateRangePickerState extends State<DateRangePicker> {
     widget.onApply(DateRange.normalized(start: _start!, end: end));
   }
 
-  void _cancel() => widget.onCancel?.call();
+  void _cancel() {
+    Navigator.maybePop(context);
+  }
 
   int get _resolvedFirstYear => widget.firstDate?.year ?? widget.firstYear;
 
@@ -321,7 +321,6 @@ Future<DateRange?> showDateRangePickerDialog({
           lastYear: lastYear,
           showArrow: false,
           onApply: (range) => Navigator.of(ctx).pop(range),
-          onCancel: () => Navigator.of(ctx).pop(),
         ),
       );
     },
@@ -364,7 +363,6 @@ Future<DateRange?> showDateRangePopover({
           lastYear: lastYear,
           showArrow: true,
           onApply: (range) => Navigator.of(context).pop(range),
-          onCancel: () => Navigator.of(context).pop(),
         ),
       ),
     ],
