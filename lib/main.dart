@@ -135,8 +135,12 @@ class _ExamplePageState extends State<ExamplePage> {
                       initialRange: _range,
                       showArrow: true,
                       onApply: (range) {
-                        setState(() => _range = range);
+                        setState(() {
+                          _range = range;
+                          _showPicker = false;
+                        });
                       },
+                      onCancel: () => setState(() => _showPicker = false),
                     ),
                   ],
                   const SizedBox(height: 24),

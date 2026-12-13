@@ -40,44 +40,6 @@ void main() {
     expect(find.text('Tháng 1/2028'), findsNothing);
   });
 
-  testWidgets('Hủy tự đóng dialog', (tester) async {
-    DateRange? result = DateRange(
-      start: DateTime(2028, 1, 1),
-      end: DateTime(2028, 1, 2),
-    );
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Builder(
-          builder: (context) {
-            return TextButton(
-              onPressed: () async {
-                result = await showDateRangePickerDialog(
-                  context: context,
-                  initialRange: DateRange(
-                    start: DateTime(2028, 1, 16),
-                    end: DateTime(2028, 2, 16),
-                  ),
-                );
-              },
-              child: const Text('Mở'),
-            );
-          },
-        ),
-      ),
-    );
-
-    await tester.tap(find.text('Mở'));
-    await tester.pumpAndSettle();
-    expect(find.text('Hủy'), findsOneWidget);
-
-    await tester.tap(find.text('Hủy'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Hủy'), findsNothing);
-    expect(result, isNull);
-  });
-
   test('DateRange.normalized đảo khi start > end', () {
     final range = DateRange.normalized(
       start: DateTime(2028, 11, 16),

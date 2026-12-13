@@ -53,6 +53,7 @@ DateRangePicker(
   onApply: (range) {
     debugPrint('${range.start} → ${range.end}');
   },
+  onCancel: () {},
 )
 ```
 
@@ -107,6 +108,7 @@ DateRangePicker(
   applyLabel: 'Áp dụng',
   style: DateRangePickerStyle(...),
   onApply: (DateRange range) {},
+  onCancel: () {},
 )
 ```
 
